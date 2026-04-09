@@ -1,0 +1,40 @@
+filters:
+  and:
+    - '!file.folder.contains("Conf")'
+    - '!file.folder.contains("assets")'
+    - '!file.folder.contains("base")'
+    - '!file.folder.contains("docs")'
+    - file.basename != "模块目录"
+    - file.basename != "TODO List"
+    - file.basename != "使用说明"
+    - file.basename != "知识库总目录"
+    - file.basename != "HomePage"
+formulas:
+  date: date
+properties:
+  file.name:
+    displayName: Entry
+  note.categories:
+    displayName: Categories
+  note.created:
+    displayName: Created
+  note.tags:
+    displayName: Tags
+views:
+  - type: table
+    name: On This Day
+    filters:
+      and:
+        - file.name != this.file.name
+        - formula.date == this.date
+    order:
+      - formula.date
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: date
+        direction: DESC
+    columnSize:
+      formula.date: 153
+      file.name: 887

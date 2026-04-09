@@ -1,0 +1,14 @@
+/* Opt-in snippet. Add `cssclasses: [line-spaced]` to notes that need looser prose. */
+:root {
+    --line-spaced-line-height: 2;
+}
+
+.line-spaced :is(p, li),
+.prose-spacing :is(p, li) {
+    line-height: var(--line-spaced-line-height);
+}
+
+.line-spaced .cm-line:not(:has(.HyperMD-header)),
+.prose-spacing .cm-line:not(:has(.HyperMD-header)) {
+    line-height: var(--line-spaced-line-height);
+}

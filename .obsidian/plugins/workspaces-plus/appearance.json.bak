@@ -1,0 +1,27 @@
+{
+  "cssTheme": "Blue Topaz",
+  "accentColor": "#80c5d6",
+  "theme": "system",
+  "translucency": false,
+  "baseFontSize": 16,
+  "baseFontSizeAction": true,
+  "nativeMenus": true,
+  "enabledCssSnippets": [
+    "General Tweaks",
+    "Daily Note Themes",
+    "line-spacing",
+    "Module Index Themes",
+    "Ideaverse General",
+    "extended-colorschemes",
+    "MCL Gallery Cards",
+    "MCL Wide Views",
+    "MCL Multi Column",
+    "nick-milo-pro-callouts",
+    "Prism Mods by Nick Milo"
+  ],
+  "interfaceFontFamily": "Times New Roman",
+  "textFontFamily": "JetBrains Mono",
+  "showViewHeader": true,
+  "showRibbon": true,
+  "monospaceFontFamily": ""
+}

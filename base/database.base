@@ -1,0 +1,47 @@
+formulas:
+  阅读天数: |-
+    if(
+      file.ctime.isEmpty(),
+      null,
+      if(
+        status == "完成" && !now().isEmpty(),
+        ((number(now().date()) - number(date)) / 86400000).round() + 1,
+        ((number(today()) - number(date)) / 86400000).round() + 1
+      )
+    )
+  未命名: |-
+    if(status == "完成", icon("circle-check-big"), 
+    if(status == "在读",
+    icon("book-open"),
+    if(status == "计划",icon("clock"))))
+  评分: |-
+    "★★★★★".slice(0, score)+
+    "☆☆☆☆☆".slice(0, 5-score)
+properties:
+  formula.未命名:
+    displayName: 状态
+views:
+  - type: table
+    name: 表格
+    order:
+      - file.name
+      - tags
+  - type: list
+    name: 列表
+    markers: bullet
+    indentProperties: false
+  - type: cards
+    name: 卡片
+    filters:
+      and:
+        - file.inFolder("8-读书笔记/书籍")
+    order:
+      - file.name
+      - status
+      - formula.阅读天数
+      - formula.未命名
+      - formula.评分
+    imageAspectRatio: 1.15
+    cardSize: 170
+    imageFit: contain
+    image: note.cover

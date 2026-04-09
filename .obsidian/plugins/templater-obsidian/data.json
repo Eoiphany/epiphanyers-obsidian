@@ -1,0 +1,64 @@
+{
+  "command_timeout": 5,
+  "templates_folder": "Conf/Template",
+  "templates_pairs": [
+    [
+      "",
+      ""
+    ]
+  ],
+  "trigger_on_file_creation": true,
+  "auto_jump_to_cursor": false,
+  "enable_system_commands": false,
+  "shell_path": "",
+  "user_scripts_folder": "",
+  "enable_folder_templates": true,
+  "folder_templates": [
+    {
+      "folder": "1-科研",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    },
+    {
+      "folder": "2-LLM学习",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    },
+    {
+      "folder": "3-上下文知识库",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    },
+    {
+      "folder": "4-就业技能",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    },
+    {
+      "folder": "5-专业课程",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    },
+    {
+      "folder": "6-Prompt",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    },
+    {
+      "folder": "7-AI实验室",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    },
+    {
+      "folder": "9-Notes",
+      "template": "Conf/Template/Note-TEMPLATE.md"
+    }
+  ],
+  "enable_file_templates": false,
+  "file_templates": [
+    {
+      "regex": ".*",
+      "template": ""
+    }
+  ],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [],
+  "startup_templates": [
+    ""
+  ],
+  "intellisense_render": 1
+}

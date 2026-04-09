@@ -1,0 +1,31 @@
+{
+  "cssTheme": "Blue Topaz",
+  "accentColor": "#80c5d6",
+  "theme": "system",
+  "translucency": false,
+  "baseFontSize": 16,
+  "baseFontSizeAction": true,
+  "nativeMenus": true,
+  "enabledCssSnippets": [
+    "Daily Note Themes",
+    "line-spacing",
+    "Module Index Themes",
+    "Ideaverse General",
+    "extended-colorschemes",
+    "MCL Gallery Cards",
+    "MCL Wide Views",
+    "MCL Multi Column",
+    "nick-milo-pro-callouts",
+    "Prism Mods by Nick Milo",
+    "【自定义】myhome 样式",
+    "custom-admonitions.c9c6cb",
+    "【自定义】彩色时钟样式",
+    "【自定义】mytools 样式",
+    "【自定义】多彩进度条"
+  ],
+  "interfaceFontFamily": "Times New Roman",
+  "textFontFamily": "JetBrains Mono",
+  "showViewHeader": true,
+  "showRibbon": true,
+  "monospaceFontFamily": ""
+}

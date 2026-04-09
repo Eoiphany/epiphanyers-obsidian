@@ -1,0 +1,647 @@
+:is(.module-index, .module-hub) {
+  --module-radius: 16px;
+  --module-gap: 16px;
+  --module-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  --module-primary: #3b87f0;
+  --module-highlight: #aedbfa;
+  --module-bg: #f7fbff;
+  --module-panel: rgba(255, 255, 255, 0.9);
+  --module-text: #122033;
+  --module-muted: #526173;
+  color: var(--module-text);
+  --text-normal: var(--module-text);
+  --text-muted: var(--module-muted);
+  --interactive-accent: var(--module-primary);
+  --background-modifier-border: color-mix(in srgb, var(--module-primary) 14%, transparent);
+  --background-modifier-border-hover: color-mix(in srgb, var(--module-primary) 22%, transparent);
+  --hr-color: color-mix(in srgb, var(--module-primary) 28%, transparent);
+}
+
+.theme-dark :is(.module-index, .module-hub) {
+  --module-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --module-bg: #141a24;
+  --module-panel: rgba(24, 31, 43, 0.92);
+  --module-text: #e8eef8;
+  --module-muted: #a8b5c8;
+  --background-modifier-border: color-mix(in srgb, var(--module-primary) 22%, transparent);
+  --background-modifier-border-hover: color-mix(in srgb, var(--module-primary) 34%, transparent);
+  --hr-color: color-mix(in srgb, var(--module-primary) 40%, transparent);
+}
+
+:is(.module-index, .module-hub) .markdown-preview-view {
+  line-height: 1.8;
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--module-highlight) 55%, transparent), transparent 28%),
+    linear-gradient(180deg, color-mix(in srgb, var(--module-bg) 96%, white), white);
+}
+
+.theme-dark :is(.module-index, .module-hub) .markdown-preview-view {
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--module-highlight) 20%, transparent), transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--module-bg) 96%, black), color-mix(in srgb, var(--module-bg) 88%, #0d1117));
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-scroller {
+  line-height: 1.8;
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--module-highlight) 55%, transparent), transparent 28%),
+    linear-gradient(180deg, color-mix(in srgb, var(--module-bg) 96%, white), white);
+}
+
+.theme-dark .markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-scroller {
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--module-highlight) 20%, transparent), transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--module-bg) 96%, black), color-mix(in srgb, var(--module-bg) 88%, #0d1117));
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-contentContainer,
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-gutters {
+  background: transparent;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-contentContainer {
+  padding: 28px;
+  background: transparent;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .inline-title,
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .metadata-container {
+  background: transparent;
+  border: none;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .inline-title {
+  padding: 28px 28px 12px;
+  color: var(--module-primary);
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .metadata-container {
+  padding: 0 28px 12px;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .metadata-properties,
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .metadata-property {
+  background: transparent;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .metadata-property {
+  border-color: color-mix(in srgb, var(--module-primary) 12%, transparent);
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-content {
+  padding: 0;
+  color: var(--module-text);
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  width: auto;
+  max-width: 100%;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-line {
+  color: var(--module-text);
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-line:not(:has(.HyperMD-header)) {
+  line-height: 1.8;
+}
+
+:is(.module-index, .module-hub) :is(h1, h2, h3, h4) {
+  font-family: "Times New Roman", "JetBrainsMono Nerd Font Mono", "JetBrains Mono", serif;
+  letter-spacing: 0.02em;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) {
+  font-family: "Times New Roman", "JetBrainsMono Nerd Font Mono", "JetBrains Mono", serif;
+  letter-spacing: 0.02em;
+}
+
+:is(.module-index, .module-hub) h1 {
+  margin-bottom: calc(var(--module-gap) * 0.75);
+  color: var(--module-primary);
+  text-align: center;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .HyperMD-header.HyperMD-header-1 {
+  color: var(--module-primary);
+  text-align: center;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+}
+
+:is(.module-index, .module-hub) h2 {
+  margin-top: calc(var(--module-gap) * 1.8);
+  margin-bottom: calc(var(--module-gap) * 0.8);
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--module-primary), color-mix(in srgb, var(--module-primary) 78%, white));
+  color: #ffffff;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--module-primary) 22%, transparent);
+}
+
+.theme-dark :is(.module-index, .module-hub) h2,
+.theme-dark .markdown-source-view.mod-cm6:is(.module-index, .module-hub) .HyperMD-header.HyperMD-header-2 {
+  color: #0d1117;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .HyperMD-header.HyperMD-header-2 {
+  margin-top: calc(var(--module-gap) * 1.8);
+  margin-bottom: calc(var(--module-gap) * 0.8);
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.15rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--module-primary), color-mix(in srgb, var(--module-primary) 78%, white));
+  color: #ffffff;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--module-primary) 22%, transparent);
+}
+
+:is(.module-index, .module-hub) h3 {
+  margin-top: calc(var(--module-gap) * 1.4);
+  margin-bottom: calc(var(--module-gap) * 0.55);
+  color: var(--module-primary);
+  font-size: 1.2rem;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .HyperMD-header.HyperMD-header-3 {
+  color: var(--module-primary);
+  font-size: 1.2rem;
+}
+
+:is(.module-index, .module-hub) h4 {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: var(--module-gap);
+  margin-bottom: calc(var(--module-gap) * 0.5);
+  padding: 0.15rem 0.8rem;
+  border-radius: calc(var(--module-radius) - 8px);
+  background: color-mix(in srgb, var(--module-highlight) 72%, white);
+  color: var(--module-text);
+  font-size: 1rem;
+}
+
+.theme-dark :is(.module-index, .module-hub) h4,
+.theme-dark .markdown-source-view.mod-cm6:is(.module-index, .module-hub) .HyperMD-header.HyperMD-header-4 {
+  background: color-mix(in srgb, var(--module-primary) 22%, #1b2230);
+  color: var(--module-text);
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .HyperMD-header.HyperMD-header-4 {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.15rem 0.8rem;
+  border-radius: calc(var(--module-radius) - 8px);
+  background: color-mix(in srgb, var(--module-highlight) 72%, white);
+  color: var(--module-text);
+  font-size: 1rem;
+}
+
+:is(.module-index, .module-hub) :is(p, li) {
+  color: var(--module-text);
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+:is(.module-index, .module-hub) :is(ul, ol) {
+  margin: 0 0 var(--module-gap);
+  padding-left: 1.4em;
+}
+
+:is(.module-index, .module-hub) li {
+  margin-bottom: 0.3rem;
+}
+
+:is(.module-index, .module-hub) :is(ul, ol) li::marker {
+  color: var(--module-primary);
+}
+
+:is(.module-index, .module-hub) blockquote {
+  margin: var(--module-gap) 0;
+  padding: 12px 18px;
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  background: color-mix(in srgb, var(--module-bg) 94%, white);
+  border: 1px solid color-mix(in srgb, var(--module-primary) 18%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--module-primary) 55%, transparent);
+  border-radius: var(--module-radius);
+  box-shadow: none;
+}
+
+.theme-dark :is(.module-index, .module-hub) blockquote {
+  background: color-mix(in srgb, var(--module-bg) 92%, #0f141d);
+}
+
+:is(.module-index, .module-hub) .callout,
+:is(.module-index, .module-hub) .markdown-rendered .callout {
+  display: block !important;
+  margin: var(--module-gap) 0;
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  overflow: visible;
+}
+
+:is(.module-index, .module-hub) .callout-title,
+:is(.module-index, .module-hub) .callout-content {
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+:is(.module-index, .module-hub) .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+:is(.module-index, .module-hub) .callout-content {
+  display: block;
+}
+
+:is(.module-index, .module-hub) hr {
+  margin: calc(var(--module-gap) * 1.5) 0;
+}
+
+:is(.module-index, .module-hub) table {
+  width: 100%;
+  margin: var(--module-gap) 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--module-panel);
+  border: 1px solid color-mix(in srgb, var(--module-primary) 12%, transparent);
+  border-radius: var(--module-radius);
+  box-shadow: var(--module-shadow);
+}
+
+.theme-dark :is(.module-index, .module-hub) table {
+  background: color-mix(in srgb, var(--module-panel) 94%, #101722);
+}
+
+:is(.module-index, .module-hub) th {
+  background: color-mix(in srgb, var(--module-highlight) 58%, white);
+  color: var(--module-text);
+  font-weight: 700;
+}
+
+:is(.module-index, .module-hub) :is(th, td) {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--module-primary) 10%, transparent);
+}
+
+:is(.module-index, .module-hub) tr:last-child :is(th, td) {
+  border-bottom: none;
+}
+
+:is(.module-index, .module-hub) :is(a, .internal-link) {
+  color: var(--module-primary);
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+:is(.module-index, .module-hub) :is(a, .internal-link):hover {
+  color: color-mix(in srgb, var(--module-primary) 78%, black);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--module-primary) 55%, transparent);
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) :is(.cm-hmd-internal-link, .cm-link, .cm-url) {
+  color: var(--module-primary);
+  font-weight: 700;
+}
+
+.markdown-source-view.mod-cm6:is(.module-index, .module-hub) .cm-inline-code {
+  background: color-mix(in srgb, var(--module-highlight) 44%, white);
+  color: var(--module-text);
+}
+
+:is(.module-index, .module-hub) .module-hero {
+  margin: 0 0 calc(var(--module-gap) * 1.5);
+  padding: calc(var(--module-gap) * 1.1) calc(var(--module-gap) * 1.2);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--module-highlight) 44%, white), rgba(255, 255, 255, 0.96)),
+    var(--module-panel);
+  border: 1px solid color-mix(in srgb, var(--module-primary) 12%, transparent);
+  border-radius: calc(var(--module-radius) + 4px);
+  box-shadow: var(--module-shadow);
+}
+
+:is(.module-index, .module-hub) .module-nav {
+  display: block;
+  margin: 0 0 calc(var(--module-gap) * 1.25);
+  padding: 0.9rem 1rem;
+  background: color-mix(in srgb, var(--module-bg) 82%, white);
+  border: 1px solid color-mix(in srgb, var(--module-primary) 12%, transparent);
+  border-radius: var(--module-radius);
+}
+
+:is(.module-index, .module-hub) .module-section {
+  margin: calc(var(--module-gap) * 1.35) 0;
+  padding: calc(var(--module-gap) * 1.1) calc(var(--module-gap) * 1.15);
+  background: color-mix(in srgb, var(--module-panel) 96%, white);
+  border: 1px solid color-mix(in srgb, var(--module-primary) 10%, transparent);
+  border-radius: var(--module-radius);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--module-primary) 10%, transparent);
+}
+
+:is(.module-index, .module-hub) .module-links {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+:is(.module-index, .module-hub) .module-links li {
+  margin-bottom: 0.45rem;
+}
+
+:is(.module-index, .module-hub) .module-meta {
+  margin: 0.5rem 0 0;
+  color: var(--module-muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.module-index.module-tone-1,
+.module-hub.module-tone-1 {
+  --module-primary: #b84545;
+  --module-highlight: #f6c2c2;
+  --module-bg: #fff7f7;
+}
+
+.theme-dark .module-index.module-tone-1,
+.theme-dark .module-hub.module-tone-1 {
+  --module-highlight: #5b2a32;
+  --module-bg: #181216;
+}
+
+.module-index.module-tone-2,
+.module-hub.module-tone-2 {
+  --module-primary: #3b87f0;
+  --module-highlight: #aedbfa;
+  --module-bg: #f4f9ff;
+}
+
+.theme-dark .module-index.module-tone-2,
+.theme-dark .module-hub.module-tone-2 {
+  --module-highlight: #203a63;
+  --module-bg: #111926;
+}
+
+.module-index.module-tone-3,
+.module-hub.module-tone-3 {
+  --module-primary: #7a5af8;
+  --module-highlight: #d9ccff;
+  --module-bg: #faf7ff;
+}
+
+.theme-dark .module-index.module-tone-3,
+.theme-dark .module-hub.module-tone-3 {
+  --module-highlight: #3b2b6f;
+  --module-bg: #151223;
+}
+
+.module-index.module-tone-4,
+.module-hub.module-tone-4 {
+  --module-primary: #e57a28;
+  --module-highlight: #ffd2ad;
+  --module-bg: #fff8f1;
+}
+
+.theme-dark .module-index.module-tone-4,
+.theme-dark .module-hub.module-tone-4 {
+  --module-highlight: #6a3c1d;
+  --module-bg: #1d1611;
+}
+
+.module-index.module-tone-5,
+.module-hub.module-tone-5 {
+  --module-primary: #2f9e44;
+  --module-highlight: #c8efce;
+  --module-bg: #f5fff6;
+}
+
+.theme-dark .module-index.module-tone-5,
+.theme-dark .module-hub.module-tone-5 {
+  --module-highlight: #244f2e;
+  --module-bg: #111b14;
+}
+
+.module-index.module-tone-6,
+.module-hub.module-tone-6 {
+  --module-primary: #8f5bd6;
+  --module-highlight: #e1d0ff;
+  --module-bg: #fbf7ff;
+}
+
+.theme-dark .module-index.module-tone-6,
+.theme-dark .module-hub.module-tone-6 {
+  --module-highlight: #4a336f;
+  --module-bg: #17131f;
+}
+
+.module-index.module-tone-7,
+.module-hub.module-tone-7 {
+  --module-primary: #008b8b;
+  --module-highlight: #b9ecec;
+  --module-bg: #f2ffff;
+}
+
+.theme-dark .module-index.module-tone-7,
+.theme-dark .module-hub.module-tone-7 {
+  --module-highlight: #1a4b4b;
+  --module-bg: #101a1a;
+}
+
+.module-index.module-tone-8,
+.module-hub.module-tone-8 {
+  --module-primary: #d25f8f;
+  --module-highlight: #f7cade;
+  --module-bg: #fff7fb;
+}
+
+.theme-dark .module-index.module-tone-8,
+.theme-dark .module-hub.module-tone-8 {
+  --module-highlight: #5a2d44;
+  --module-bg: #1a1217;
+}
+
+.module-index.module-tone-9,
+.module-hub.module-tone-9 {
+  --module-primary: #4f46e5;
+  --module-highlight: #c7c8ff;
+  --module-bg: #f6f6ff;
+}
+
+.theme-dark .module-index.module-tone-9,
+.theme-dark .module-hub.module-tone-9 {
+  --module-highlight: #2f3172;
+  --module-bg: #111325;
+}
+
+.module-index.module-tone-10,
+.module-hub.module-tone-10 {
+  --module-primary: #cc7a00;
+  --module-highlight: #ffd89a;
+  --module-bg: #fff9ef;
+}
+
+.theme-dark .module-index.module-tone-10,
+.theme-dark .module-hub.module-tone-10 {
+  --module-highlight: #654419;
+  --module-bg: #1d170f;
+}
+
+.module-index.module-tone-11,
+.module-hub.module-tone-11 {
+  --module-primary: #1f8f6b;
+  --module-highlight: #bcebdc;
+  --module-bg: #f2fffa;
+}
+
+.theme-dark .module-index.module-tone-11,
+.theme-dark .module-hub.module-tone-11 {
+  --module-highlight: #1f4f42;
+  --module-bg: #0f1a17;
+}
+
+.module-index.module-tone-12,
+.module-hub.module-tone-12 {
+  --module-primary: #c94c7a;
+  --module-highlight: #ffc8db;
+  --module-bg: #fff6fa;
+}
+
+.theme-dark .module-index.module-tone-12,
+.theme-dark .module-hub.module-tone-12 {
+  --module-highlight: #5a2940;
+  --module-bg: #1c1117;
+}
+
+.module-index.module-tone-13,
+.module-hub.module-tone-13 {
+  --module-primary: #5166d6;
+  --module-highlight: #cbd3ff;
+  --module-bg: #f7f8ff;
+}
+
+.theme-dark .module-index.module-tone-13,
+.theme-dark .module-hub.module-tone-13 {
+  --module-highlight: #313d74;
+  --module-bg: #121523;
+}
+
+.module-index.module-tone-14,
+.module-hub.module-tone-14 {
+  --module-primary: #9a4fd0;
+  --module-highlight: #e5cfff;
+  --module-bg: #fcf8ff;
+}
+
+.theme-dark .module-index.module-tone-14,
+.theme-dark .module-hub.module-tone-14 {
+  --module-highlight: #4d2c69;
+  --module-bg: #17121d;
+}
+
+.module-index.module-tone-15,
+.module-hub.module-tone-15 {
+  --module-primary: #007fa3;
+  --module-highlight: #bceaff;
+  --module-bg: #f1fbff;
+}
+
+.theme-dark .module-index.module-tone-15,
+.theme-dark .module-hub.module-tone-15 {
+  --module-highlight: #1a4759;
+  --module-bg: #101922;
+}
+
+.module-index.module-tone-16,
+.module-hub.module-tone-16 {
+  --module-primary: #a05a2c;
+  --module-highlight: #edd0bc;
+  --module-bg: #fdf8f4;
+}
+
+.theme-dark .module-index.module-tone-16,
+.theme-dark .module-hub.module-tone-16 {
+  --module-highlight: #523521;
+  --module-bg: #1a1512;
+}
+
+.module-index.module-tone-17,
+.module-hub.module-tone-17 {
+  --module-primary: #5b9b32;
+  --module-highlight: #d8f0c3;
+  --module-bg: #f8fff2;
+}
+
+.theme-dark .module-index.module-tone-17,
+.theme-dark .module-hub.module-tone-17 {
+  --module-highlight: #355022;
+  --module-bg: #141a11;
+}
+
+.module-index.module-tone-18,
+.module-hub.module-tone-18 {
+  --module-primary: #d14f3d;
+  --module-highlight: #ffc9c2;
+  --module-bg: #fff7f5;
+}
+
+.theme-dark .module-index.module-tone-18,
+.theme-dark .module-hub.module-tone-18 {
+  --module-highlight: #5e2a23;
+  --module-bg: #1b1211;
+}
+
+.module-index.module-tone-19,
+.module-hub.module-tone-19 {
+  --module-primary: #2d6cdf;
+  --module-highlight: #c5d9ff;
+  --module-bg: #f5f9ff;
+}
+
+.theme-dark .module-index.module-tone-19,
+.theme-dark .module-hub.module-tone-19 {
+  --module-highlight: #243d67;
+  --module-bg: #101520;
+}
+
+.module-index.module-tone-20,
+.module-hub.module-tone-20 {
+  --module-primary: #b96a16;
+  --module-highlight: #f3d2a9;
+  --module-bg: #fff9f2;
+}
+
+.theme-dark .module-index.module-tone-20,
+.theme-dark .module-hub.module-tone-20 {
+  --module-highlight: #5c3e1d;
+  --module-bg: #1c1610;
+}

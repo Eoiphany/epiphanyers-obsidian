@@ -1,0 +1,96 @@
+body {
+  --font-interface-theme: "Source Sans 3", sans-serif;
+  --font-text-theme: "Source Sans 3", sans-serif;
+  --h1-size: 1.75em;
+  --h2-size: 1.5em;
+  --h3-size: 1.35em;
+  --h4-size: 1.2em;
+  --h5-size: 1.2em;
+  --h6-size: 1.1em;
+  --h1-line-height: 1.3;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.35;
+  --h4-line-height: 1.4;
+  --h1-weight: var(--font-black);
+  --h2-weight: var(--font-bold);
+  --h3-weight: var(--font-semibold);
+  --h4-weight: var(--font-medium);
+  --h5-weight: var(--font-extralight);
+  --h6-weight: var(--font-thin);
+  --p-spacing: 0.5em;
+  --code-comment: var(--color-orange-text);
+}
+
+.metadata-properties-heading {
+  --bold-weight: var(--font-medium);
+}
+
+.inline-title {
+  font-weight: var(--inline-title-weight);
+  font-size: 1.8em;
+  line-height: var(--inline-title-line-height);
+  font-style: var(--inline-title-style);
+  font-variant: var(--inline-title-variant);
+  font-family: var(--inline-title-font);
+  margin-bottom: var(--inline-title-margin-bottom);
+  color: var(--inline-title-color);
+  letter-spacing: -0.02em;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) {
+  --file-line-width: 860px;
+  --line-height-normal: 1.6;
+  font-family: var(--font-text-theme);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: -0.01em;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) :is(p, li) {
+  line-height: var(--line-height-normal);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) p {
+  margin-block-start: 0;
+  margin-block-end: var(--p-spacing);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) .cm-line:not(:has(.HyperMD-header)) {
+  line-height: var(--line-height-normal);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) .inline-title {
+  letter-spacing: -0.02em;
+}
+
+:is(
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub),
+  .daily,
+  .weekly,
+  .module-index,
+  .module-hub
+) .callout {
+  border-radius: 16px;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+:is(
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub),
+  .daily,
+  .weekly,
+  .module-index,
+  .module-hub
+) .callout-title {
+  font-weight: var(--font-semibold);
+  letter-spacing: -0.01em;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) .metadata-container {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.daily):not(.weekly):not(.module-index):not(.module-hub) .metadata-property {
+  border-radius: 10px;
+}

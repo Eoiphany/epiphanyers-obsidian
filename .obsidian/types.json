@@ -1,0 +1,11 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "score": "number",
+    "date": "text",
+    "week": "text",
+    "type": "multitext"
+  }
+}

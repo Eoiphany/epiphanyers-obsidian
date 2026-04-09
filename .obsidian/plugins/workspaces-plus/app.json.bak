@@ -1,0 +1,9 @@
+{
+  "promptDelete": false,
+  "showInlineTitle": true,
+  "newFileLocation": "current",
+  "attachmentFolderPath": "assets",
+  "alwaysUpdateLinks": true,
+  "showLineNumber": false,
+  "readableLineLength": false
+}

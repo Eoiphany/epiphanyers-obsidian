@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "active": true,
+  "skill": "code-review",
+  "keyword": "review code",
+  "phase": "planning",
+  "activated_at": "2026-04-07T07:16:17.677Z",
+  "updated_at": "2026-04-07T07:16:17.677Z",
+  "source": "keyword-detector",
+  "session_id": "",
+  "thread_id": "019d66cb-7b28-7223-9dc5-2e5a0510cf9f",
+  "turn_id": "019d66cb-7b33-75d0-a635-9ea8fd19c56e",
+  "iteration": 20,
+  "last_turn_at": "2026-04-07T13:59:32.754Z"
+}

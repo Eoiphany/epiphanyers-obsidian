@@ -1,0 +1,51 @@
+{
+  "settings": {
+    "migrated": 6,
+    "iconPacksPath": ".obsidian/icons",
+    "fontSize": 16,
+    "emojiStyle": "native",
+    "iconColor": null,
+    "recentlyUsedIcons": [
+      "CoClock",
+      "RiAttachment2",
+      "LiCode",
+      "IbDocumentText",
+      "LiTableConfig"
+    ],
+    "recentlyUsedIconsSize": 5,
+    "rules": [],
+    "extraMargin": {
+      "top": 0,
+      "right": 4,
+      "bottom": 0,
+      "left": 0
+    },
+    "iconInTabsEnabled": false,
+    "iconInTitleEnabled": false,
+    "iconInTitlePosition": "above",
+    "iconInFrontmatterEnabled": false,
+    "iconInFrontmatterFieldName": "icon",
+    "iconColorInFrontmatterFieldName": "iconColor",
+    "iconsBackgroundCheckEnabled": false,
+    "iconsInNotesEnabled": true,
+    "iconsInLinksEnabled": true,
+    "iconIdentifier": ":",
+    "lucideIconPackType": "native",
+    "debugMode": false,
+    "useInternalPlugins": false
+  },
+  "1-科研": "🧑‍💻",
+  "3-上下文知识库": "RiGitRepositoryLine",
+  "4-就业技能": "SiSkillshare",
+  "5-专业课程": "SiCoursera",
+  "6-Prompt": "TiPrompt",
+  "7-AI实验室": "FasRobot",
+  "8-读书笔记": "FabReadme",
+  "9-Notes": "LiNotebook",
+  "assets": "RiAttachment2",
+  "base": "LiDatabase",
+  "Conf": "LiTableConfig",
+  "docs": "IbDocumentText",
+  "10-Study": "LiCode",
+  "2-学习": "SiChatbot"
+}

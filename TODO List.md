@@ -1,0 +1,21 @@
+- [ ] 把我的天气逻辑实现经纬度定位位置和本地 shortcuts 的双重保底，最好做成[[侧边栏天气预报]]的样式，温度，天气，地区，风力等，而不是单调的显示文字，看如何把日期、天气、笔记三栏结合在一起
+- [ ] obsidian 的 Conf/Lib/[[侧边栏天气预报]]
+- [ ] obsidian 的 homepage 的天气、地理位置信息
+- [ ] 室内的无线地图传播设计，毕设先暂时这样
+- [ ] 把 Typora 的内容整合到 obsidian
+- [ ] 把 Dell 电脑的 md 文件整合到 obsidian
+- [ ] vscode 的 git 命令操作步骤视频
+- [ ] 使用mac自带的地图工具和天气工具自动获取本地天气：shortcuts 命令
+- [ ] 提示词构建
+- [ ] 密码 boxuegutans666 https://my.feishu.cn/wiki/S84Zw1CFciK4I0k9kd2cWED0nUd
+- [ ] 通过ai的聊天学习，然后整理成笔记，这个笔记又可以喂给AI让他更了解你的目的，成长型个人笔记，codex将内容整理成anytype笔记。
+- [ ] notebooklm
+- [ ] 尝试使用 n8n 工作流做一个 Agent 视频重点解析的工具
+	- 音视频转文字 MacWhisper/B站字幕下载插件
+	- 文本清洗 去除口水话、分段、加标题
+	- AI提炼笔记 通用提示词 -> 进阶成知识模型
+- [ ] 珍妮丁丁说AI https://qcn03z7ucli5.feishu.cn/wiki/SdyjwZwZ1iisltkvGXhcu9aAnhb
+- [ ] 在软件的 UI 界面中加一个覆盖率的可视化图，在 ROI 区域用 2 值显示是否覆盖
+- [ ] B 站：使用 obsidian 搭建自己的知识库
+- [ ] 使用 Agent 搭建自动化，如总结当天的 PR，以及遇到的问题和解决方法，并根据前者写入周报。
+- [ ] 学习 vscode 使用 git
