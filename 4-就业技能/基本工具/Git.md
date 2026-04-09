@@ -21,6 +21,11 @@ Git 是版本控制的必要工具，尤其对于程序员来说，我们每天�
 > 13. pull（拉取）是把远程仓库最新代码拉到本地仓库，使用 `git pull`，相当于自动把远程分支合并到本地分支。
 
 
+> [!note]+ 注意
+> 我在本地的 ghostty 下载了 lazygit，更好的方便 obsidian 的 git 提交与推送操作。提交时 `<a-enter>` 和 `<c-s>` 的操作指的是按 Alt+Enter 或按 Ctrl+S 就会提交这次 commit。
+> 
+
+
 
 > [!example] Git 基操命令
 

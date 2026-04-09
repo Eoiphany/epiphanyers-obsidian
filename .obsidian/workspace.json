@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "TODO List.md",
+                "file": "4-就业技能/基本工具/Git.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "TODO List"
+              "title": "Git"
             }
           },
           {
@@ -224,13 +224,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "TODO List.md",
+                "file": "4-就业技能/基本工具/Git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "TODO List 的大纲"
+              "title": "Git 的大纲"
             }
           }
         ],
@@ -281,10 +281,10 @@
   },
   "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
+    "TODO List.md",
     "HomePage.md",
     "Conf/Lib/侧边栏天气预报.md",
     "Conf/Lib/定位检测报告.md",
-    "TODO List.md",
     "Conf/Lib/进度条样式.md",
     "9-Notes/9-1 Daily Note/2026-04-09.md",
     "使用说明.md",
