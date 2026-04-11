@@ -1,7 +1,10 @@
 <%*
-const currentWeek = tp.file.title || tp.date.now("gggg-[W]ww");
-const weekStart = window.moment(currentWeek, "gggg-[W]ww").startOf("isoWeek").format("YYYY-MM-DD");
-const weekEnd = window.moment(currentWeek, "gggg-[W]ww").endOf("isoWeek").format("YYYY-MM-DD");
+const currentWeek = tp.file.title || window.moment().add(1, "day").format("gggg-[W]ww");
+const weekBase = window.moment(currentWeek, "gggg-[W]ww", true)
+  .startOf("isoWeek")
+  .subtract(1, "day");
+const weekStart = weekBase.format("YYYY-MM-DD");
+const weekEnd = weekBase.clone().add(6, "days").format("YYYY-MM-DD");
 -%>
 ---
 type: weekly

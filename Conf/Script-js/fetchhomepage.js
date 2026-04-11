@@ -1,7 +1,6 @@
 const CITY = "City name";
 const QWEATHER_API_HOST = "pe5khwfequ.re.qweatherapi.com";
 const QWEATHER_API_KEY = "03af94d9710d453a88c4fff5dbface2d";
-const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const STATS_NOTE_PATH = "Conf/Lib/笔记动态分布.md";
@@ -19,12 +18,12 @@ module.exports = {
 		[QWEATHER_API_HOST]: {
 		  type: "text",
 		  defaultValue: "",
-		  placeholder: "your-api-host.qweatherapi.com",
+		  placeholder: "pe5khwfequ.re.qweatherapi.com",
 		},
 		[QWEATHER_API_KEY]: {
 		  type: "text",
 		  defaultValue: "",
-		  placeholder: "Enter your QWeather API key",
+		  placeholder: "03af94d9710d453a88c4fff5dbface2d",
 		},
 	  },
 	},
@@ -34,6 +33,7 @@ module.exports = {
 let Settings;
 let history ;
 let today;
+let lastWeatherDebug = {};
 
 function isTrackedNote(file) {
 	return file && file.extension === "md" && !file.path.startsWith("Conf/");
@@ -95,9 +95,18 @@ function normalizeQWeatherHost(host) {
 }
 
 function getQWeatherConfig() {
+	const hostFromSettings =
+		Settings?.[QWEATHER_API_HOST] ||
+		Settings?.QWEATHER_API_HOST ||
+		"";
+	const keyFromSettings =
+		Settings?.[QWEATHER_API_KEY] ||
+		Settings?.QWEATHER_API_KEY ||
+		"";
+
 	return {
-		host: normalizeQWeatherHost(Settings?.[QWEATHER_API_HOST]),
-		key: Settings?.[QWEATHER_API_KEY]?.trim() || "",
+		host: normalizeQWeatherHost(hostFromSettings) || normalizeQWeatherHost(QWEATHER_API_HOST),
+		key: String(keyFromSettings).trim() || String(QWEATHER_API_KEY).trim(),
 	};
 }
 
@@ -130,6 +139,33 @@ async function requestQWeatherJson(path, query) {
 	} catch (error) {
 		console.error(`QWeather request failed for ${path}`, error);
 		return null;
+	}
+}
+
+async function requestQWeatherAirCurrent(lat, lon) {
+	const { host, key } = getQWeatherConfig();
+	if (!host || !key) {
+		return null;
+	}
+
+	const latitude = Number(lat).toFixed(2);
+	const longitude = Number(lon).toFixed(2);
+	const url = new URL(`https://${host}/airquality/v1/current/${latitude}/${longitude}`);
+	url.searchParams.set("lang", "zh");
+
+	try {
+		const res = await request({
+			url: url.href,
+			method: "GET",
+			headers: {
+				Authorization: `Bearer ${key}`,
+			},
+		});
+		return JSON.parse(res);
+	} catch (error) {
+		return {
+			_error: String(error?.message || error || "unknown-error"),
+		};
 	}
 }
 
@@ -267,6 +303,7 @@ async function updateToday() {
            // music: await getmusicinfo(),
             themes: await get_BlueTopaz(),
 			weather: await getWeather(Settings[CITY]), //默认是自动获取，如果想获取在quicadd中设置
+			debug: lastWeatherDebug,
             state: 0,       
         };
             history[moment().format("YYYY-MM-DD")] = newDay;
@@ -308,56 +345,60 @@ if (data.sid.length == 0) {
 
 async function getWeather(city){
 	console.log("beigin fetch getWeather..."+city);
-	const shortcutWeather = getShortcutWeather();
-	if (shortcutWeather) {
-		return [shortcutWeather];
-	}
-	let locationId='';
-	let windydesc='';
-	let locationInfo = null;
+	lastWeatherDebug = {
+		source: city ? "qweather-city-lookup" : "qweather-geo-lookup",
+		cityInput: city || "",
+		timestamp: moment().format("YYYY-MM-DD HH:mm:ss"),
+	};
+
 	const { host, key } = getQWeatherConfig();
 	if (!host || !key) {
-		return await getWWeather(city);
+		return "和风天气 host/key 未配置。";
 	}
-	if(city)
-	{
-		let location = await searchCity(city,key);
-		if (location === -1 || !location?.id) {
-			return await getWWeather(city);
-		}
-		locationInfo = location;
-		locationId =  location.id;
-	}else
-	{
-		let location = await getpos(key);
-		if (location === -1 || !location?.id) {
-			return await getWWeather(city);
-		}
-		locationInfo = location;
-		locationId =  location.id;
-		city = formatLocation(location)
+
+	let locationInfo = null;
+	if (city) {
+		locationInfo = await searchCity(city, key);
+	} else {
+		locationInfo = await getpos(key);
 	}
+
+	if (locationInfo === -1 || !locationInfo?.id) {
+		return city
+			? `和风定位失败：${city}`
+			: "定位失败，请允许浏览器定位权限或在 QuickAdd 中设置城市。";
+	}
+
+	const locationId = locationInfo.id;
+	const locationText = formatLocation(locationInfo);
+	lastWeatherDebug.locationLookup = {
+		query: city || "browser-geolocation",
+		locationId,
+		adm1: locationInfo.adm1 || "",
+		adm2: locationInfo.adm2 || "",
+		name: locationInfo.name || "",
+		locationText,
+	};
 
 	let weather = await getQWeather(locationId,key);
-
 	if(weather=='-1')
 	{
-		return await getWWeather(city);
+		return "和风天气获取失败。";
 	}else
 	{
-		//天气动画
-		//weathericon(weather[0].iconDay,Math.max(weather[0].windSpeedDay,weather[0].windSpeedNight))
-		weather[0].city = city;
-		weather[0].locationText = locationInfo ? formatLocation(locationInfo) : city;
-		weather[0].air ='';
-		let air = await getair(locationId,key);
-		if(air.code==200)
-			weather[0].air= '=='+air.now.category+'==';
+		let windydesc = '';
+		weather[0].city = getCityName(locationInfo) || city || locationText;
+		weather[0].locationText = locationText;
+		weather[0].air = '';
+		const airLabel = await getAirLabel(locationInfo, key);
+		if (airLabel) {
+			weather[0].air = `==${airLabel}==`;
+		}
 		let windyspeed =Math.max(weather[0].windSpeedDay,weather[0].windSpeedNight);
-		if(windyspeed<12)//小风
+		if(windyspeed<12)
 		{
 		 windydesc = "微风习习";
-		}else if(windyspeed<39)//小风
+		}else if(windyspeed<39)
 		{
 		 windydesc = "清风徐徐";	
 		}else 
@@ -365,79 +406,16 @@ async function getWeather(city){
 
 		weather[0].windydesc=windydesc;
 		weather[0].windSpeedKmh = windyspeed;
-		
-			return weather;	
-	}
-}
-
-function getShortcutWeather() {
-	try {
-		const raw = execFileSync("/usr/bin/shortcuts", ["run", "本地天气"], {
-			encoding: "utf8",
-			stdio: ["ignore", "pipe", "pipe"],
-		}).trim();
-		if (!raw) return null;
-
-		const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-		const province = lines.find((line) => line.startsWith("省："))?.replace(/^省：\s*/, "") ?? "";
-		const detail = lines.find((line) => line.startsWith("详细信息："))?.replace(/^详细信息：\s*/, "") ?? "";
-		const weatherLine = lines.find((line) => line.startsWith("天气："))?.replace(/^天气：\s*/, "") ?? "";
-		const region = lines.find((line) => line === province || (line !== "中国" && line !== province && !line.includes("："))) ?? "";
-
-		let tempText = "";
-		let weatherText = weatherLine;
-		const tempMatch = weatherLine.match(/-?\d+(?:\.\d+)?°C/);
-		if (tempMatch) {
-			tempText = tempMatch[0];
-			weatherText = weatherLine.replace(tempMatch[0], "").replace(/[，,]/g, "").trim();
-		}
-
-		const locationText = [province, region, detail]
-			.filter(Boolean)
-			.filter((part, index, arr) => arr.indexOf(part) === index)
-			.join(" ");
-
-		return {
-			locationText: locationText || "当前位置",
-			city: detail || region || province || "当前位置",
-			textDay: `${getWeatherEmoji(weatherText)}${weatherText}`.trim(),
-			tempText: tempText || "",
-			air: "",
-			moonPhase: "",
+		lastWeatherDebug.weather = {
+			locationText: weather[0].locationText || "",
+			city: weather[0].city || "",
+			air: weather[0].air || "",
+			windSpeedKmh: weather[0].windSpeedKmh ?? "",
+			moonPhase: weather[0].moonPhase || "",
 		};
-	} catch (error) {
-		console.warn("Shortcut weather unavailable, fallback to network weather.", error);
-		return null;
+		return weather;	
 	}
 }
-
-//wttr 天气入口
-async function getWWeather(city)
- {
-	if(city=== undefined)
-	{
-		city='';
-	}
-  let query = city ? encodeURIComponent(city) : "";
-  let result = await fetch("https://wttr.in/"+query+"?format=j1").then(async (res) => await res.json());
-  let current = result?.current_condition?.[0];
-  let nearest = result?.nearest_area?.[0];
-  if (!current) {
-	return "天气获取失败";
-  }
-
-  const areaName = nearest?.areaName?.[0]?.value || city || "当前位置";
-  const regionName = nearest?.region?.[0]?.value || "";
-  const countryName = nearest?.country?.[0]?.value || "";
-  const locationText = [countryName, regionName, areaName]
-	.filter(Boolean)
-	.filter((part, index, arr) => arr.indexOf(part) === index)
-	.join(" ");
-  const weatherIcon = getWeatherEmoji(current.weatherDesc?.[0]?.value || "");
-
-  return `${locationText} ${weatherIcon}${current.weatherDesc?.[0]?.value || ""} ${current.temp_C}°C ${current.windspeedKmph} km/h`.trim();
- 
- }
 
 function getWeatherEmoji(text) {
 	if (!text) return "";
@@ -517,18 +495,91 @@ async function getQWeather(locationId,key){
 	}
 	return weather;
 }
-// 获取空气质量信息
-async function getair(locationId,key){
-	let data = await requestQWeatherJson("/v7/air/now", { location: locationId, key });
+// 获取空气质量信息（按和风官方支持的 locationId / lon,lat 查询）
+async function getair(location, key){
+	console.log("空气质量查询 location =", location);
+	let data = await requestQWeatherJson("/v7/air/now", { location, key });
 	if (!data) {
 		return -1;
 	}
-	if(data.code!="200"){
-	 	return -1;
- 	}
-	let air= data;
-	return air;
-	
+	console.log("空气质量 label =", data);
+	return data;
+}
+
+function extractAirLabel(air) {
+	if (!air || air === -1 || air.code != "200") return "";
+	return air?.now?.category || (air?.now?.aqi ? `AQI ${air.now.aqi}` : "");
+}
+
+function extractAirCurrentLabel(air) {
+	if (!air || air === -1 || !Array.isArray(air.indexes) || air.indexes.length === 0) {
+		return "";
+	}
+	const preferred =
+		air.indexes.find((item) => item.code === "qaqi") ||
+		air.indexes.find((item) => item.code === "cn-aqi") ||
+		air.indexes[0];
+	return preferred?.category || (preferred?.aqiDisplay ? `AQI ${preferred.aqiDisplay}` : "");
+}
+
+// async function getAirLabel(locationInfo, key) {
+// 	if (!locationInfo) return "";
+// 	const byId = await getair(locationInfo.id, key);
+// 	let label = extractAirLabel(byId);
+// 	if (label) return label;
+
+// 	if (locationInfo.lon && locationInfo.lat) {
+// 		const byLonLat = await getair(`${locationInfo.lon},${locationInfo.lat}`, key);
+// 		label = extractAirLabel(byLonLat);
+// 		if (label) return label;
+// 	}
+// 	return "";
+// }
+async function getAirLabel(locationInfo, key) {
+	if (!locationInfo?.id) return "";
+
+	const queries = [];
+	if (locationInfo.lon && locationInfo.lat) {
+		const lat = Number(locationInfo.lat).toFixed(2);
+		const lon = Number(locationInfo.lon).toFixed(2);
+		queries.push({ type: "v1-current", value: `${lat}/${lon}` });
+	}
+	queries.push({ type: "v7-air-now", value: String(locationInfo.id) });
+	if (locationInfo.lon && locationInfo.lat) {
+		const lon = Number(locationInfo.lon).toFixed(2);
+		const lat = Number(locationInfo.lat).toFixed(2);
+		queries.push({ type: "v7-air-now", value: `${lon},${lat}` });
+	}
+	lastWeatherDebug.airQueries = queries;
+	lastWeatherDebug.airResponses = [];
+
+	for (const query of queries) {
+		let label = "";
+		let code = "no-response";
+		let error = "";
+		let airData = null;
+
+		if (query.type === "v1-current") {
+			const [lat, lon] = query.value.split("/");
+			airData = await requestQWeatherAirCurrent(lat, lon);
+			label = extractAirCurrentLabel(airData);
+			code = label ? "200" : airData?._error ? "request-error" : "no-label";
+			error = airData?._error || "";
+		} else {
+			airData = await getair(query.value, key);
+			label = extractAirLabel(airData);
+			code = airData?.code ?? "no-response";
+		}
+
+		lastWeatherDebug.airResponses.push({
+			endpoint: query.type,
+			query: query.value,
+			code,
+			error,
+		});
+		if (label) return label;
+	}
+	return "";
 }
 
 //查询位置
@@ -576,17 +627,17 @@ async function getBrowserCoords() {
 async function getpos(key) {
 	const coords = await getBrowserCoords();
 	if (coords?.longitude != null && coords?.latitude != null) {
+		lastWeatherDebug.browserCoords = {
+			longitude: coords.longitude,
+			latitude: coords.latitude,
+		};
 		const location = `${coords.longitude.toFixed(2)},${coords.latitude.toFixed(2)}`;
 		const geoLocation = await searchCity(location, key);
 		if (geoLocation !== -1 && geoLocation?.id) {
 			return geoLocation;
 		}
 	}
-
-	let result = await urlGet('http://whois.pconline.com.cn/ipJson.jsp?json=true');
-	result = JSON.parse(result);
-	let city = result.cityCode;
-	return await searchCity(city,key);
+	return -1;
 }
 
 function formatLocation(location) {
@@ -595,6 +646,11 @@ function formatLocation(location) {
 		.filter(Boolean)
 		.filter((part, index, arr) => arr.indexOf(part) === index);
 	return parts.join(" ");
+}
+
+function getCityName(location) {
+	if (!location) return "";
+	return location.adm2 || location.name || location.adm1 || "";
 }
 //查询城市ID
 async function searchCity(city,key){

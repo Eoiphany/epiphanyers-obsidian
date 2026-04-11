@@ -9,6 +9,7 @@ filters:
     - file.basename != "使用说明"
     - file.basename != "知识库总目录"
     - file.basename != "HomePage"
+    - file.folder != "7-AI实验室/codex/对话历史"
 formulas:
   date: date
 properties:

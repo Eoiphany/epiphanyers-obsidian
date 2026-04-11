@@ -8,7 +8,6 @@
   "obsidian-latex-suite",
   "obsidian-mind-map",
   "open-vscode",
-  "pdf-plus",
   "periodic-notes",
   "darlal-switcher-plus",
   "recent-files-obsidian",
@@ -38,5 +37,9 @@
   "workspaces-plus",
   "obsidian-banners",
   "obsidian-react-components",
-  "obsidian-echarts"
+  "obsidian-echarts",
+  "quick-latex",
+  "obsidian-latex-environments",
+  "obsidian-tasks-plugin",
+  "pdf-plus"
 ]

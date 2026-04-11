@@ -454,14 +454,15 @@ path#f3-l9 {
 /****主页卡片视图***/
 .myhome div.admonition-grid > .admonition-content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, auto));
-  grid-gap: 2px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 8px;
+  row-gap: 8px;
   margin: 0;
   margin-top: 5px;
   border: none;
   width: 100%;
-  align-items: center;
-  justify-items: center;
+  align-items: start;
+  justify-items: stretch;
 }
 .admonition.admonition-grid {
   margin: auto;
@@ -479,9 +480,19 @@ path#f3-l9 {
   margin-inline-start: 0px;
   margin-inline-end: 0px;
 }
+.myhome div[data-callout="home-actions"].callout,
+.myhome div[data-callout="abstract"].callout {
+  width: min(240px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+.myhome div[data-callout="home-actions"].callout > .callout-content,
+.myhome div[data-callout="abstract"].callout > .callout-content {
+  text-align: center;
+}
 div[data-callout="profile-card"].callout {
   max-height: 320px;
-  width: 230px;
+  width: min(240px, 100%);
   margin-top: 40px !important;
   border-left: none;
   background: var(--background-secondary-bg-4-bt);
@@ -533,10 +544,10 @@ div[data-callout="profile-card"].callout
     width: 230px;
   }
   div[data-callout="profile-card"].callout {
-    width: 220px;
+    width: min(240px, 100%);
   }
   div.admonition-grid > .admonition-content {
-    grid-template-columns: repeat(auto-fit, minmax(0, 230px));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .myhome audio {
     margin-left: calc(5% + 50px);
@@ -547,10 +558,10 @@ div[data-callout="profile-card"].callout
     width: 200px;
   }
   div.admonition-grid > .admonition-content {
-    grid-template-columns: repeat(auto-fit, minmax(0, 190px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   div[data-callout="profile-card"].callout {
-    width: 180px;
+    width: min(220px, 100%);
   }
   div[data-callout="profile-card"].callout
     > .callout-title

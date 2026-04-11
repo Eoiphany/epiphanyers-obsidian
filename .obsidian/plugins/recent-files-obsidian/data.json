@@ -5,12 +5,128 @@
       "path": "4-就业技能/基本工具/Git.md"
     },
     {
+      "basename": "命令行工具",
+      "path": "4-就业技能/基本工具/命令行工具.md"
+    },
+    {
+      "basename": "编程习惯提示词",
+      "path": "6-Prompt/6-2总结提示词-自行创建skill/编程习惯提示词.md"
+    },
+    {
+      "basename": "使用说明",
+      "path": "使用说明.md"
+    },
+    {
+      "basename": "2026-04-11-Python-parser",
+      "path": "10-Study/Snip/2026-04-11-Python-parser.md"
+    },
+    {
       "basename": "TODO List",
       "path": "TODO List.md"
     },
     {
+      "basename": "2026-04-11_论文笔记",
+      "path": "1-科研/1-2论文md/2026-04-11_论文笔记.md"
+    },
+    {
+      "basename": "实验项目6  强化学习实验",
+      "path": "2-学习/DRL/实验项目6  强化学习实验.pdf"
+    },
+    {
       "basename": "HomePage",
       "path": "HomePage.md"
+    },
+    {
+      "basename": "模块目录",
+      "path": "1-科研/模块目录.md"
+    },
+    {
+      "basename": "2026-04-09_论文笔记",
+      "path": "1-科研/1-2论文md/2026-04-09_论文笔记.md"
+    },
+    {
+      "basename": "Agent",
+      "path": "3-上下文知识库/Agent.md"
+    },
+    {
+      "basename": "Self-Preference",
+      "path": "3-上下文知识库/Self-Preference.md"
+    },
+    {
+      "basename": "模块目录",
+      "path": "3-上下文知识库/模块目录.md"
+    },
+    {
+      "basename": "2026-04-10",
+      "path": "7-AI实验室/codex/对话历史/2026-04-10.md"
+    },
+    {
+      "basename": "2026-W15",
+      "path": "9-Notes/9-2 Weekly Note/2026-W15.md"
+    },
+    {
+      "basename": "Daily-TEMPLATE",
+      "path": "Conf/Template/Daily-TEMPLATE.md"
+    },
+    {
+      "basename": "2026-04-05",
+      "path": "9-Notes/9-1 Daily Note/2026-04-05.md"
+    },
+    {
+      "basename": "2026-04-10",
+      "path": "9-Notes/9-1 Daily Note/2026-04-10.md"
+    },
+    {
+      "basename": "2026-04-11",
+      "path": "9-Notes/9-1 Daily Note/2026-04-11.md"
+    },
+    {
+      "basename": "📊  WEEKLY NOTE",
+      "path": "Conf/Template/📊  WEEKLY NOTE.md"
+    },
+    {
+      "basename": "Group-Meeting-TEMPLATE",
+      "path": "Conf/Template/Group-Meeting-TEMPLATE.md"
+    },
+    {
+      "basename": "周报总结提示词",
+      "path": "6-Prompt/6-2总结提示词-自行创建skill/周报总结提示词.md"
+    },
+    {
+      "basename": "自动总结当日对话历史",
+      "path": "6-Prompt/6-3自动流定时任务/自动总结当日对话历史.md"
+    },
+    {
+      "basename": "科研小tips",
+      "path": "1-科研/1-6Tips/科研小tips.md"
+    },
+    {
+      "basename": "Buttons",
+      "path": "Conf/Lib/Buttons.md"
+    },
+    {
+      "basename": "知识库总目录",
+      "path": "知识库总目录.md"
+    },
+    {
+      "basename": "城市无线站点部署问题",
+      "path": "1-科研/1-4科研Idea/城市无线站点部署问题.md"
+    },
+    {
+      "basename": "skills汇总",
+      "path": "6-Prompt/6-1技能skills/skills汇总.md"
+    },
+    {
+      "basename": "自动持续改进skill",
+      "path": "6-Prompt/6-3自动流定时任务/自动持续改进skill.md"
+    },
+    {
+      "basename": "2026-04-07-module-index-implementation",
+      "path": "docs/superpowers/plans/2026-04-07-module-index-implementation.md"
+    },
+    {
+      "basename": "codex操作",
+      "path": "7-AI实验室/codex/codex操作.md"
     },
     {
       "basename": "侧边栏天气预报",
@@ -29,32 +145,24 @@
       "path": "9-Notes/9-1 Daily Note/2026-04-09.md"
     },
     {
-      "basename": "使用说明",
-      "path": "使用说明.md"
-    },
-    {
-      "basename": "2026-04-09_论文笔记",
-      "path": "1-科研/1-2论文md/2026-04-09_论文笔记.md"
-    },
-    {
       "basename": "paper",
       "path": "base/paper.base"
     },
     {
       "basename": "论文检索提示词",
-      "path": "6-Prompt/6-2总结提示词/论文检索提示词.md"
+      "path": "6-Prompt/6-2总结提示词-自行创建skill/论文检索提示词.md"
     },
     {
       "basename": "论文速通提示词",
-      "path": "6-Prompt/6-2总结提示词/论文速通提示词.md"
+      "path": "6-Prompt/6-2总结提示词-自行创建skill/论文速通提示词.md"
     },
     {
       "basename": "专业课备考提示词",
-      "path": "6-Prompt/6-2总结提示词/专业课备考提示词.md"
+      "path": "6-Prompt/6-2总结提示词-自行创建skill/专业课备考提示词.md"
     },
     {
       "basename": "论文写作提示词",
-      "path": "6-Prompt/6-2总结提示词/论文写作提示词.md"
+      "path": "6-Prompt/6-2总结提示词-自行创建skill/论文写作提示词.md"
     },
     {
       "basename": "模块目录",
@@ -63,14 +171,6 @@
     {
       "basename": "【哲风壁纸】少年毛泽东-山水",
       "path": "assets/【哲风壁纸】少年毛泽东-山水.jpg"
-    },
-    {
-      "basename": "命令行工具",
-      "path": "4-就业技能/基本工具/命令行工具.md"
-    },
-    {
-      "basename": "模块目录",
-      "path": "1-科研/模块目录.md"
     },
     {
       "basename": "2026-04-06",
@@ -85,16 +185,12 @@
       "path": "9-Notes/9-1 Daily Note/2026-04-08.md"
     },
     {
-      "basename": "Daily-TEMPLATE",
-      "path": "Conf/Template/Daily-TEMPLATE.md"
-    },
-    {
       "basename": "Note-TEMPLATE",
       "path": "Conf/Template/Note-TEMPLATE.md"
     },
     {
       "basename": "总结当日修复bug提示词",
-      "path": "6-Prompt/6-2总结提示词/总结当日修复bug提示词.md"
+      "path": "6-Prompt/6-2总结提示词-自行创建skill/总结当日修复bug提示词.md"
     },
     {
       "basename": "模块目录",
@@ -103,102 +199,6 @@
     {
       "basename": "进厂必备路线",
       "path": "4-就业技能/进厂必备路线.md"
-    },
-    {
-      "basename": "skills汇总",
-      "path": "6-Prompt/6-1技能skills/skills汇总.md"
-    },
-    {
-      "basename": "Self-Preference",
-      "path": "3-上下文知识库/Self-Preference.md"
-    },
-    {
-      "basename": "日报转周报提示词",
-      "path": "6-Prompt/6-2总结提示词/日报转周报提示词.md"
-    },
-    {
-      "basename": "2026-04-05-python-quicksort",
-      "path": "10-Study/Snip/2026-04-05-python-quicksort.md"
-    },
-    {
-      "basename": "Buttons",
-      "path": "Conf/Lib/Buttons.md"
-    },
-    {
-      "basename": "知识库总目录",
-      "path": "知识库总目录.md"
-    },
-    {
-      "basename": "2026-04-07_组会笔记",
-      "path": "9-Notes/9-6 Group Meeting/2026-04-07_组会笔记.md"
-    },
-    {
-      "basename": "Paper-TEMPLATE",
-      "path": "Conf/Template/Paper-TEMPLATE.md"
-    },
-    {
-      "basename": "笔记动态分布",
-      "path": "Conf/Lib/笔记动态分布.md"
-    },
-    {
-      "basename": "database",
-      "path": "base/database.base"
-    },
-    {
-      "basename": "文件夹所有标签",
-      "path": "Conf/Lib/文件夹所有标签.md"
-    },
-    {
-      "basename": "模块目录",
-      "path": "9-Notes/模块目录.md"
-    },
-    {
-      "basename": "Calendar",
-      "path": "base/Calendar.base"
-    },
-    {
-      "basename": "On This Day",
-      "path": "base/On This Day.base"
-    },
-    {
-      "basename": "ColorfulClock",
-      "path": "Conf/Script-react/ColorfulClock.md"
-    },
-    {
-      "basename": "callout展示",
-      "path": "Conf/Lib/callout展示.md"
-    },
-    {
-      "basename": "常用工具",
-      "path": "Conf/Lib/常用工具.md"
-    },
-    {
-      "basename": "2026-04-05",
-      "path": "9-Notes/9-1 Daily Note/2026-04-05.md"
-    },
-    {
-      "basename": "2026-04-07-20260408233422",
-      "path": "assets/2026-04-07-20260408233422.png"
-    },
-    {
-      "basename": "Habits Tracker",
-      "path": "Conf/Template/Habits Tracker.md"
-    },
-    {
-      "basename": "彩色时钟",
-      "path": "Conf/Lib/彩色时钟.md"
-    },
-    {
-      "basename": "2026-04-07-module-index-design",
-      "path": "docs/superpowers/specs/2026-04-07-module-index-design.md"
-    },
-    {
-      "basename": "2026-04-07-module-index-implementation",
-      "path": "docs/superpowers/plans/2026-04-07-module-index-implementation.md"
-    },
-    {
-      "basename": "1-20260406142744",
-      "path": "assets/1-20260406142744.png"
     }
   ],
   "omittedPaths": [],

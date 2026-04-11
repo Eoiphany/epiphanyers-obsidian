@@ -6,7 +6,7 @@
       "type": "Capture",
       "command": true,
       "appendLink": false,
-      "captureTo": "Study/Snip/{{date}}-{{name}}",
+      "captureTo": "10-Study/Snip/{{date}}-{{name}}",
       "captureToActiveFile": false,
       "captureToCanvasNodeId": "",
       "activeFileWritePosition": "cursor",
@@ -65,7 +65,8 @@
             "settings": {
               "City name": "",
               "QWeather API Host": "",
-              "03af94d9710d453a88c4fff5dbface2d": ""
+              "03af94d9710d453a88c4fff5dbface2d": "",
+              "pe5khwfequ.re.qweatherapi.com": ""
             }
           },
           {

@@ -1,17 +1,19 @@
 <%*
 let d = moment(tp.file.title, "YYYY-MM-DD");
 let q = "Q" + (Math.floor(d.month() / 3) + 1);
-let w = d.isoWeek().toString().padStart(2, '0');
+let weekRef = d.clone().add(1, 'day');
+let weekYear = weekRef.isoWeekYear();
+let w = weekRef.isoWeek().toString().padStart(2, '0');
 -%>
 ---
-week: '[[<% d.format("YYYY") %>-W<% w %>]]'
+week: '[[<% weekYear %>-W<% w %>]]'
 date: '<% tp.file.title %>'
 cssclasses:
   - daily
   <% "- " + tp.date.now("dddd", 0, tp.file.title, "YYYYMMDD").toLowerCase() %>
   
 ---
-## [[<% d.format("YYYY")%>]] / [[<%d.format("YYYY")%>-<% q %>|<% q %>]] / [[<% d.format("YYYY-MM") %>|<% d.format("MMMM") %>]] / [[<% d.format("YYYY") %>-W<% w %>|Week <% d.isoWeek() %>]]
+## [[<% d.format("YYYY")%>]] / [[<%d.format("YYYY")%>-<% q %>|<% q %>]] / [[<% d.format("YYYY-MM") %>|<% d.format("MMMM") %>]] / [[<% weekYear %>-W<% w %>|Week <% weekRef.isoWeek() %>]]
 # DAILY NOTE
 ##### ❮ [[<% d.clone().subtract(1, 'days').format("YYYY-MM-DD") %>]] | <% tp.file.title %> | [[<% d.clone().add(1, 'days').format("YYYY-MM-DD") %>]] ❯
 ---
@@ -83,4 +85,3 @@ let daysLeft = death.diff(moment(tp.file.title, "YYYY-MM-DD"), 'days');
 > 研究生毕业倒计时：**<% daysLeft %> 天**
 
 ![[On This Day.base]] 
-
